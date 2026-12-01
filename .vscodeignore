@@ -1,0 +1,15 @@
+.vscode/**
+.github/**
+.git/**
+docs/**
+tools/**
+images/social-preview.png
+images/*.svg
+*.vsix
+PUBLISHING.md
+LOCAL-SETUP.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+LAUNCH.md
+.gitignore
+_github/**

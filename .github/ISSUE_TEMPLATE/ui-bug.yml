@@ -1,0 +1,15 @@
+name: UI colour bug
+description: Part of the VS Code window (not code) looks wrong
+labels: ["ui"]
+body:
+  - type: dropdown
+    id: theme
+    attributes: { label: Theme, options: ["Halflight Slate", "Halflight Mist", "Both"] }
+    validations: { required: true }
+  - type: input
+    id: editor
+    attributes: { label: Editor and version, placeholder: "e.g. VS Code 1.96, Cursor 0.45" }
+  - type: textarea
+    id: shot
+    attributes: { label: Screenshot and description }
+    validations: { required: true }

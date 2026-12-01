@@ -1,0 +1,68 @@
+{
+  "name": "halflight-theme",
+  "displayName": "Nujtech Halflight",
+  "description": "Calm midtone themes that sit between dark and light. WCAG AA on every token, colour-blind safe, no pure black or white. Free from Nujtech.",
+  "version": "1.0.0",
+  "publisher": "nujtech",
+  "author": {
+    "name": "Nujtech"
+  },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#43474f",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "color theme",
+    "midtone",
+    "dim",
+    "gray",
+    "grey",
+    "neutral",
+    "low eye strain",
+    "accessible",
+    "colorblind",
+    "wcag",
+    "light theme",
+    "dark theme"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Halflight Slate",
+        "uiTheme": "vs-dark",
+        "path": "./themes/halflight-slate-color-theme.json"
+      },
+      {
+        "label": "Halflight Mist",
+        "uiTheme": "vs",
+        "path": "./themes/halflight-mist-color-theme.json"
+      }
+    ]
+  },
+  "pricing": "Free",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nujtech-oss/halflight-theme"
+  },
+  "bugs": {
+    "url": "https://github.com/nujtech-oss/halflight-theme/issues"
+  },
+  "homepage": "https://github.com/nujtech-oss/halflight-theme#readme",
+  "qna": "https://github.com/nujtech-oss/halflight-theme/discussions",
+  "scripts": {
+    "build": "python3 tools/build_themes.py themes",
+    "verify": "python3 tools/verify.py",
+    "package": "vsce package",
+    "publish:vsce": "vsce publish",
+    "publish:ovsx": "ovsx publish"
+  }
+}

@@ -1,0 +1,287 @@
+<title>Midtone Theme Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Fira+Code:wght@400;500&family=Source+Code+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design review shown to colleagues
+   IDEA a paint-chip review: each direction is a real editor window with its chip strip
+   PICTURE three full VS Code windows (explorer, tabs, code, terminal, status bar)
+   COLOUR page is plain white / near-black so the mock palettes carry all colour
+   TYPE IBM Plex Sans for the page, switchable coding fonts inside the mocks
+   LAYOUT title + font switch on top, then each direction as a full-width band: window, chips beside notes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141518);--ink:light-dark(#15171a,#ecedef);--mute:light-dark(#5b6069,#a2a7b0);--rule:light-dark(#e3e4e7,#2a2c31);--chip:light-dark(#f3f4f6,#1d1f23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;max-width:16em}
+.lede{margin:0;color:var(--mute);max-width:40em}
+.fontpick{display:flex;flex-direction:column;gap:8px}
+.fontpick span{font-size:13px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 14px "IBM Plex Sans",sans-serif;padding:9px 14px;min-height:40px;border-radius:8px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);cursor:pointer}
+.seg button:hover{border-color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dir{border-top:1px solid var(--rule)}
+.dirhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+.dirhead h2{font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0}
+.dirhead .tag{color:var(--mute)}
+.letter{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;margin-right:4px;vertical-align:4px}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:start}
+.notes p{margin:0 0 12px;font-size:15px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.chips div{border:1px solid var(--rule);border-radius:8px;overflow:hidden;font-size:13px}
+.chips i{display:block;height:34px}
+.chips b{display:block;font-weight:500;padding:5px 8px 0}
+.chips code{display:block;padding:0 8px 6px;color:var(--mute);font:12.5px "JetBrains Mono",monospace}
+/* the mock window */
+.mock{border-radius:12px;overflow:hidden;box-shadow:0 1px 0 var(--rule),0 12px 30px -18px rgba(0,0,0,.45);background:var(--bg-e);color:var(--ink-e);font-size:13px;display:grid;grid-template-columns:44px 210px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;font-family:"IBM Plex Sans",sans-serif}
+.title{grid-column:1/-1;background:var(--act);color:var(--dim);display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:12px;border-bottom:1px solid var(--border)}
+.title .dots{display:flex;gap:6px}.title .dots i{width:11px;height:11px;border-radius:50%;background:var(--border);display:block}
+.title .t{flex:1;text-align:center}
+.act{background:var(--act);display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:12px;border-right:1px solid var(--border)}
+.act svg{width:22px;height:22px;stroke:var(--dim);fill:none;stroke-width:1.6}
+.act svg.on{stroke:var(--ink-e)}
+.side{background:var(--side);border-right:1px solid var(--border);padding:8px 0;font-size:13px}
+.side .h{font-size:11px;letter-spacing:.06em;color:var(--dim);padding:2px 14px 8px;font-weight:600}
+.side .f{display:flex;justify-content:space-between;padding:3px 14px 3px calc(14px + var(--d,0)*14px);color:var(--ink-e);white-space:nowrap}
+.side .f.sel{background:var(--listsel);box-shadow:inset 2px 0 var(--accent)}
+.side .f em{font-style:normal;font-size:12px;font-weight:600}
+.main{display:flex;flex-direction:column;min-width:0}
+.tabs{display:flex;background:var(--side);border-bottom:1px solid var(--border);overflow:hidden}
+.tab{padding:8px 14px;color:var(--dim);border-right:1px solid var(--border);white-space:nowrap;font-size:13px}
+.tab.on{background:var(--bg-e);color:var(--ink-e);box-shadow:inset 0 2px var(--accent);margin-bottom:-1px}
+.crumb{padding:4px 16px;color:var(--dim);font-size:12px}
+.code{display:grid;grid-template-columns:auto minmax(0,1fr);font-family:var(--mono);font-size:13.5px;line-height:1.6;padding-bottom:10px}
+.gut{color:var(--gutter);text-align:right;padding:0 14px 0 16px;user-select:none;white-space:pre}
+.gut .cur{color:var(--ink-e)}
+.src{overflow-x:auto;white-space:pre;padding-right:16px}
+.src .ln{display:block;min-width:max-content}
+.src .ln.hl{background:var(--linehl)}
+.sel{background:var(--selbg);border-radius:2px}
+.caret{display:inline-block;width:2px;height:1.15em;background:var(--accent);vertical-align:-.2em;margin-left:-1px}
+.t-kw{color:var(--kw)}.t-fn{color:var(--fn)}.t-str{color:var(--str)}.t-num{color:var(--num)}.t-ty{color:var(--ty)}.t-prop{color:var(--prop)}.t-cm{color:var(--cm);font-style:italic}.t-op{color:var(--op)}
+.panel{background:var(--panel);border-top:1px solid var(--border);font-family:var(--mono);font-size:13px;line-height:1.6}
+.ptabs{display:flex;gap:18px;padding:6px 16px;font-family:"IBM Plex Sans",sans-serif;font-size:11px;letter-spacing:.05em;color:var(--dim);font-weight:600}
+.ptabs .on{color:var(--ink-e);box-shadow:inset 0 -1px var(--ink-e)}
+.term{padding:2px 16px 12px;white-space:pre;overflow-x:auto}
+.status{grid-column:1/-1;background:var(--status);color:var(--status-ink);display:flex;flex-wrap:wrap;gap:4px 16px;padding:4px 12px;font-size:12px}
+.status .sp{flex:1}
+.note{color:var(--mute);font-size:14px}
+.next{background:var(--chip)}
+.next h2{font-size:26px;letter-spacing:-.02em;margin:0 0 8px;line-height:1.15}
+.next ul{margin:8px 0 0;padding-left:20px}
+.comfort{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:4px 0 0}
+.comfort div{background:var(--bg);padding:8px 10px}
+.comfort dt{font-size:13px;color:var(--mute)}
+.comfort dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.ctrls{display:flex;flex-direction:column;gap:14px}
+.vis-deut .mock,.vis-deut .chips i{filter:url(#f-deut)}
+.vis-prot .mock,.vis-prot .chips i{filter:url(#f-prot)}
+.vis-trit .mock,.vis-trit .chips i{filter:url(#f-trit)}
+.tuned{display:grid;grid-template-columns:repeat(auto-fit,minmax(19em,1fr));gap:20px 32px;margin-top:18px}
+.tuned h3{font-size:17px;margin:0 0 4px}
+.tuned p{margin:0;font-size:15px;color:var(--mute)}
+.next .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:24px 40px}
+@media(max-width:980px){.body{grid-template-columns:minmax(0,1fr)}.chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){.mock{grid-template-columns:40px minmax(0,1fr)}.side{display:none}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.mock{grid-template-columns:minmax(0,1fr)}.act{display:none}.code{font-size:12.5px}.gut{padding:0 10px 0 10px}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div>
+    <h1>Three directions for a midtone VS Code theme</h1>
+    <p class="lede">Each one sits between a dark and a light theme: soft enough for long sessions, bright enough for a sunny room. All three meet WCAG contrast, are tested for colour blindness and are kept muted to reduce eye strain. Pick a letter and I'll build the full extension from it.</p>
+  </div>
+  <div class="ctrls">
+  <div class="fontpick">
+    <span>See it as a colour-blind developer would</span>
+    <div class="seg" id="vision">
+      <button data-v="" aria-pressed="true">Normal vision</button>
+      <button data-v="deut" aria-pressed="false">Deuteranopia</button>
+      <button data-v="prot" aria-pressed="false">Protanopia</button>
+      <button data-v="trit" aria-pressed="false">Tritanopia</button>
+    </div>
+  </div>
+  <div class="fontpick">
+    <span>Preview the code in</span>
+    <div class="seg" id="fonts">
+      <button data-f="'JetBrains Mono'" aria-pressed="true">JetBrains Mono</button>
+      <button data-f="'IBM Plex Mono'" aria-pressed="false">IBM Plex Mono</button>
+      <button data-f="'Fira Code'" aria-pressed="false">Fira Code</button>
+      <button data-f="'Source Code Pro'" aria-pressed="false">Source Code Pro</button>
+    </div>
+  </div>
+  </div>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="f-deut" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0 0.280085 0.672501 0.047413 0 0 -0.011820 0.042940 0.968881 0 0 0 0 0 1 0"/></filter>
+<filter id="f-prot" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0 0.114503 0.786281 0.099216 0 0 -0.003882 -0.048116 1.051998 0 0 0 0 0 1 0"/></filter>
+<filter id="f-trit" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0 -0.078411 0.930809 0.147602 0 0 0.004733 0.691367 0.303900 0 0 0 0 0 1 0"/></filter>
+</defs></svg>
+
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2 style="font-size:26px;letter-spacing:-.02em;margin:0;line-height:1.15">Tuned for comfort over long sessions</h2>
+  <div class="tuned">
+    <div><h3>Gentle, not dim</h3><p>Main text sits at 7 to 10:1 contrast. That passes WCAG AAA but avoids the 15:1 or more glare of white on near-black.</p></div>
+    <div><h3>Every token readable</h3><p>Every syntax colour clears 4.8:1 and comments clear 4.5:1, so all code meets WCAG AA. Nothing is faded out to hint at importance.</p></div>
+    <div><h3>No pure black or white</h3><p>Backgrounds sit in the middle of the brightness range. Your eyes adjust less when you glance between the editor, docs and the room.</p></div>
+    <div><h3>Muted, calm colour</h3><p>Colours are kept to about half the saturation of typical vivid themes. Low-saturation blues, greens and earth tones read as calm and steady, so nothing competes with your focus.</p></div>
+    <div><h3>Safe for colour blindness</h3><p>The colours were tested in simulations of the three common types of colour blindness, and every pair stays clearly apart (ΔE 10 or more). Use the switch at the top to check for yourself.</p></div>
+    <div><h3>Original, not a remix</h3><p>These colours were created from scratch for this theme, not adapted from another one. The backgrounds are lighter than well-known dim themes like Nord, One Dark or Zenburn.</p></div>
+  </div>
+</div></section>
+
+<main id="dirs"></main>
+
+<section class="band next"><div class="wrap">
+  <div class="cols"><div>
+  <h2>About the name</h2>
+  <p style="margin:0 0 8px">I suggest one family name, <b>Nujtech Halflight</b>, with Slate, Clay and Mist as the variants. My first working names were too generic. Other themes already use Graphite, Dawn and Fog (as "In the Fog"), and Gloam, one of the alternatives I checked, is taken too.</p>
+  <p class="note" style="margin:0">A web search found no theme called Halflight, and the Nujtech prefix makes the extension ID unique anyway. I'll run an exact Marketplace search again just before publishing.</p>
+  </div><div>
+  <h2>What happens after you pick</h2>
+  <ul>
+    <li>Full theme JSON covering the whole workbench, syntax, semantic tokens, terminal ANSI colours, git and diff colours</li>
+    <li>Extension package with Nujtech as publisher, icon, README with screenshots and the recommended free fonts, MIT license</li>
+    <li>Step-by-step publishing with <code>vsce</code>, plus the Open VSX command so Cursor and VSCodium users can install it too</li>
+  </ul></div></div>
+</div></section>
+
+<script>
+{
+const P=[
+ {id:'A',name:'Halflight Slate',tag:'cool slate, crisp and technical',
+  why:['A blue-grey slate a clear step lighter than common dim themes, so the jump between editor and screen edge stays small.','Soft apricot keywords against pale sky functions give the code rhythm without any neon.','Best for: all-day coding on a bright monitor, people who find dark themes too harsh.'],
+  m:{text:'7.5',low:'4.8',cm:'4.6',cvd:'11.2'},
+  c:{'bg-e':'#43474f',side:'#3b3f46',act:'#34373d',panel:'#3d4148',status:'#2f3237','status-ink':'#c9ced6',border:'#2f3238','ink-e':'#e4e7ec',dim:'#a3aab4',gutter:'#868d98',linehl:'#4a4f58',selbg:'#5b6476',listsel:'#4a505a',accent:'#8fc4f6',
+     kw:'#efbb9f',fn:'#b9e4fd',str:'#d5facc',num:'#c6c97f',ty:'#dfa9da',prop:'#8acbb7',cm:'#afb7c2',op:'#c4cad3',
+     tg:'#d5facc',ty2:'#c6c97f',tr:'#efbb9f',tb:'#b9e4fd',mod:'#c6c97f',add:'#8acbb7'},
+  chips:[['Editor','bg-e'],['Text','ink-e'],['Keyword','kw'],['Function','fn'],['String','str'],['Type','ty'],['Number','num'],['Property','prop']]},
+ {id:'B',name:'Halflight Clay',tag:'warm stone, calm and earthy',
+  why:['A warm grey-brown like wet clay. It feels relaxed and paper-like while still reading as a dim theme.','Coral, ochre, rose and sea-glass come from one muted family, so nothing shouts for attention.','Best for: evening work, writers and designers who code, people who prefer warmth over chrome.'],
+  m:{text:'7.1',low:'4.8',cm:'4.5',cvd:'10.8'},
+  c:{'bg-e':'#4f4944',side:'#47423d',act:'#3f3a36',panel:'#4a4440',status:'#3a3531','status-ink':'#d8cfc3',border:'#38332f',
+     'ink-e':'#ede5da',dim:'#b3a898',gutter:'#94897d',linehl:'#58524c',selbg:'#6b6158',listsel:'#5a534c',accent:'#d8c686',
+     kw:'#f8aca3',fn:'#d8c686',str:'#bbf3b8',num:'#f6c1d8',ty:'#8ef2f7',prop:'#9ec7f5',cm:'#c4b8a8',op:'#d2c8bb',
+     tg:'#bbf3b8',ty2:'#d8c686',tr:'#f8aca3',tb:'#9ec7f5',mod:'#d8c686',add:'#bbf3b8'},
+  chips:[['Editor','bg-e'],['Text','ink-e'],['Keyword','kw'],['Function','fn'],['String','str'],['Type','ty'],['Number','num'],['Property','prop']]},
+ {id:'C',name:'Halflight Mist',tag:'dimmed light, quiet and focused',
+  why:['The light side of neutral: a soft mist grey instead of white, so there is no glare but the page still feels like daylight.','Deep inks (plum, indigo, moss, umber) keep every token readable on the grey without bright colour.','Best for: people who like light themes but tire of pure white, screen sharing and presentations.'],
+  m:{text:'9.6',low:'4.9',cm:'5.0',cvd:'12.4'},
+  c:{'bg-e':'#c5c8cc',side:'#b9bcc1',act:'#adb1b6',panel:'#bec1c6',status:'#a4a8ae','status-ink':'#1f232a',border:'#a3a7ad',
+     'ink-e':'#1d2128',dim:'#454b54',gutter:'#575d66',linehl:'#bcc0c5',selbg:'#a6b3c8',listsel:'#aab0b8',accent:'#21246c',
+     kw:'#541750',fn:'#21246c',str:'#284107',num:'#6a473d',ty:'#4e3b76',prop:'#015455',cm:'#474e57',op:'#30353d',
+     tg:'#284107',ty2:'#6a473d',tr:'#8a1c1c',tb:'#21246c',mod:'#6a473d',add:'#284107'},
+  chips:[['Editor','bg-e'],['Text','ink-e'],['Keyword','kw'],['Function','fn'],['String','str'],['Type','ty'],['Number','num'],['Property','prop']]}
+];
+const SRC=`// Sync a user's preferences across their devices
+import { debounce } from "./utils";
+import type { Settings, User } from "./types";
+
+const RETRY_LIMIT = 3;
+
+export async function syncSettings(user: User, prefs: Settings): Promise<boolean> {
+  const payload = { id: user.id, theme: prefs.theme, updatedAt: Date.now() };
+  for (let attempt = 1; attempt <= RETRY_LIMIT; attempt++) {
+    try {
+      const res = await fetch(\`/api/users/\${user.id}/settings\`, {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) return true;
+    } catch (err) {
+      console.warn("sync failed", attempt, err);
+    }
+  }
+  return false;
+}
+
+export const queueSync = debounce(syncSettings, 800);`;
+const KW=new Set('import from type const let export async function for try await if return catch false true new class extends interface of in'.split(' '));
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const tok=line=>{
+  const re=/(\/\/.*$)|(`[^`]*`|"[^"]*")|(\b\d+\b)|([A-Za-z_$][\w$]*)|(\s+)|([^\sA-Za-z_$\d"`])/g;
+  let out='',m,prev='';
+  while((m=re.exec(line))){
+    const [t,cm,str,num,id,ws,op]=m;
+    if(cm)out+=`<span class="t-cm">${esc(t)}</span>`;
+    else if(str)out+=`<span class="t-str">${esc(t)}</span>`;
+    else if(num)out+=`<span class="t-num">${t}</span>`;
+    else if(id){
+      const after=line.slice(re.lastIndex);
+      let c='';
+      if(KW.has(id))c='t-kw';
+      else if(/^[A-Z][a-z]/.test(id)&&!/^\s*\./.test(after))c='t-ty';
+      else if(/^[A-Z_]+$/.test(id))c='t-num';
+      else if(/^\s*\(/.test(after))c='t-fn';
+      else if(prev==='.')c='t-prop';
+      out+=c?`<span class="${c}">${t}</span>`:t;
+    }
+    else if(ws)out+=t;
+    else out+=`<span class="t-op">${esc(t)}</span>`;
+    if(!ws)prev=t;
+  }
+  return out;
+};
+const lines=SRC.split('\n');
+const HL=7;
+const code=lines.map((l,i)=>{
+  let h=tok(l);
+  if(i+1===HL)h=h.replace('<span class="t-prop">theme</span>','<span class="sel"><span class="t-prop">theme</span></span><span class="caret"></span>');
+  return `<span class="ln${i+1===HL?' hl':''}">${h||' '}</span>`;
+}).join('');
+const gut=lines.map((_,i)=>i+1===HL?`<span class="cur">${i+1}</span>`:i+1).join('\n');
+const ic={
+ files:'<svg viewBox="0 0 24 24" class="on"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+ search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>',
+ git:'<svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>',
+ run:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+ ext:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><path d="m15 3 6 6-6 0z"/></svg>'
+};
+const tree=[['nujtech-app',0,'',''],['src',1,'',''],['utils.ts',2,'',''],['types.ts',2,'M','mod'],['theme-sync.ts',2,'M','mod',1],['sync.test.ts',2,'U','add'],['package.json',1,'',''],['README.md',1,'','']];
+const side=`<div class="h">EXPLORER</div>`+tree.map(([n,d,g,k,s])=>`<div class="f${s?' sel':''}" style="--d:${d}"><span>${d<2?'▾ ':''}${n}</span><em style="color:var(--${k||'dim'})">${g}</em></div>`).join('');
+const term=`<span style="color:var(--tb)">~/nujtech-app</span> <span style="color:var(--tg)">main</span> $ npm test
+ <span style="color:var(--tg)">PASS</span>  src/sync.test.ts  (12 tests, 0.84s)
+ <span style="color:var(--ty2)">WARN</span>  debounce delay below 1000ms in queueSync
+ <span style="color:var(--tr)">FAIL</span>  0 suites  <span style="color:var(--dim)">|</span>  coverage 91.4%`;
+const mock=p=>{
+  const vars=Object.entries(p.c).map(([k,v])=>`--${k}:${v}`).join(';');
+  return `<div class="mock" style="${vars}">
+  <div class="title"><span class="dots"><i></i><i></i><i></i></span><span class="t">theme-sync.ts  ·  nujtech-app</span><span style="width:45px"></span></div>
+  <nav class="act">${ic.files}${ic.search}${ic.git}${ic.run}${ic.ext}</nav>
+  <aside class="side">${side}</aside>
+  <div class="main">
+    <div class="tabs"><span class="tab on">theme-sync.ts</span><span class="tab">types.ts</span><span class="tab">package.json</span></div>
+    <div class="crumb">src › theme-sync.ts › syncSettings</div>
+    <div class="code"><div class="gut">${gut}</div><div class="src">${code}</div></div>
+    <div class="panel"><div class="ptabs"><span>PROBLEMS</span><span>OUTPUT</span><span class="on">TERMINAL</span></div><div class="term">${term}</div></div>
+  </div>
+  <div class="status"><span>⎇ main*</span><span>⊗ 0  ⚠ 1</span><span class="sp"></span><span>Ln 7, Col 52</span><span>Spaces: 2</span><span>UTF-8</span><span>TypeScript</span></div>
+</div>`;
+};
+document.getElementById('dirs').innerHTML=P.map(p=>`<section class="band dir" id="dir-${p.id.toLowerCase()}"><div class="wrap">
+  <div class="dirhead"><h2><span class="letter">${p.id}</span>${p.name}</h2><span class="tag">${p.tag}</span></div>
+  <div class="body">${mock(p)}
+    <div class="notes">${p.why.map(w=>`<p>${w}</p>`).join('')}
+      <dl class="comfort"><div><dt>Text contrast</dt><dd>${p.m.text}:1</dd></div><div><dt>Lowest syntax colour</dt><dd>${p.m.low}:1</dd></div><div><dt>Comments</dt><dd>${p.m.cm}:1</dd></div><div><dt>Colour-blind separation</dt><dd>ΔE ${p.m.cvd}</dd></div></dl>
+      <div class="chips">${p.chips.map(([l,k])=>`<div><i style="background:${p.c[k]}"></i><b>${l}</b><code>${p.c[k]}</code></div>`).join('')}</div>
+    </div>
+  </div></div></section>`).join('');
+const setFont=f=>document.documentElement.style.setProperty('--mono',`${f},ui-monospace,monospace`);
+setFont("'JetBrains Mono'");
+document.getElementById('vision').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#vision button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.body.classList.remove('vis-deut','vis-prot','vis-trit');
+  if(b.dataset.v)document.body.classList.add('vis-'+b.dataset.v);
+});
+document.getElementById('fonts').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#fonts button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  setFont(b.dataset.f);
+});
+}
+</script>

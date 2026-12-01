@@ -1,0 +1,19 @@
+name: Token colour
+description: A piece of code is coloured wrongly or hard to read
+labels: ["colour"]
+body:
+  - type: dropdown
+    id: theme
+    attributes: { label: Theme, options: ["Halflight Slate", "Halflight Mist", "Both"] }
+    validations: { required: true }
+  - type: input
+    id: language
+    attributes: { label: Language or file type, placeholder: "e.g. Rust, .vue, Dockerfile" }
+    validations: { required: true }
+  - type: input
+    id: scope
+    attributes: { label: Scope, description: "From Developer: Inspect Editor Tokens and Scopes", placeholder: "e.g. entity.name.function.rust" }
+  - type: textarea
+    id: shot
+    attributes: { label: Screenshot and what you expected, description: Paste a screenshot and describe what looks wrong. }
+    validations: { required: true }
