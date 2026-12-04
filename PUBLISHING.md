@@ -36,19 +36,25 @@ git push --force -u origin main     # one-time: nujtech-oss has no ruleset yet
 
 If you use a different org or repo name, search and replace `nujtech-oss/halflight-theme` in `package.json`, `README.md`, `CONTRIBUTING.md` and `.github/`.
 
-## 2. Create the Marketplace publisher and token
+## 2. Create the Marketplace publisher (no token needed)
 
-1. Sign in to https://dev.azure.com with the Microsoft account Nujtech will own, and create an organisation if asked.
-2. Go to **User settings → Personal access tokens → New token**:
-   - Organisation: **All accessible organizations**
-   - Expiration: the maximum (1 year). Set a calendar reminder to renew it.
-   - Scopes: **Custom defined → Marketplace → Manage**
-3. Go to https://marketplace.visualstudio.com/manage, click **Create publisher**, and use:
-   - ID: `nujtech`. It must match `"publisher"` in package.json.
-   - Display name: `Nujtech`
-   - Logo: `favicon/app-icon-512.png` from Branding/registered
-   - Website and the GitHub org link (github.com/nujtech-oss)
-4. Optional but worth it: verify the domain under the publisher's **Verified domain** tab. A blue check next to "Nujtech" builds trust and installs.
+Azure DevOps global Personal Access Tokens were retired on 1 December 2026, so Halflight publishes to the Marketplace with **Trusted Publishing**: GitHub Actions proves its identity to the Marketplace with OIDC, and there's no token to create or renew. Source: https://code.visualstudio.com/api/working-with-extensions/publishing-extension
+
+1. Go to https://marketplace.visualstudio.com/manage and sign in with the Microsoft account Nujtech will own. Use a private window if you get a sign-in loop between Microsoft accounts.
+2. Click **Create publisher** and fill in:
+   - **ID:** `nujtech`. It must match `"publisher"` in package.json, and it can't be changed later.
+   - **Name:** `Nujtech`
+   - Optional: the logo (`favicon/app-icon-512.png` from Branding/registered), nujtech.com and github.com/nujtech-oss.
+3. Click **Create**.
+4. **First release, uploaded by hand:** click **New extension → Visual Studio Code** and upload `halflight-theme-1.0.0.vsix` from the repo folder. It goes live after a short automatic scan, usually within minutes.
+5. **Turn on Trusted Publishing for later releases:** open the **nujtech** publisher, choose **Trusted Publishing → Create**, and fill in:
+   - Policy name: `halflight-release`
+   - Repository owner: `nujtech-oss`
+   - Repository: `halflight-theme`
+   - Workflow: `release.yml`
+   - Environment: leave it empty
+
+Later, you can verify the publisher with a DNS record for nujtech.com to get the blue check. The Marketplace only allows this once a publisher has had an extension listed for 6 months.
 
 ## 3. Create the Open VSX namespace and token
 
@@ -58,11 +64,12 @@ Open VSX is the store used by Cursor, VSCodium, Windsurf and Gitpod.
 2. Create an access token under **Settings → Access Tokens**.
 3. Create the namespace once: `npx ovsx create-namespace nujtech -p <OPEN_VSX_TOKEN>`
 
-## 4. Add the tokens to GitHub
+## 4. Add the Open VSX token to GitHub
 
-In the repo, go to **Settings → Secrets and variables → Actions → New repository secret**:
-- `VSCE_PAT`: the Azure DevOps token from step 2
+Go to **Settings → Secrets and variables → Actions → New repository secret** and add:
 - `OVSX_PAT`: the Open VSX token from step 3
+
+The Marketplace doesn't need a secret, because it uses Trusted Publishing (step 2).
 
 ## 5. Final checks before the first release
 
@@ -77,17 +84,10 @@ git tag v1.0.0
 git push --tags
 ```
 
-The **Release** workflow checks the themes, publishes to both stores and attaches the `.vsix` to a GitHub release. The Marketplace page is usually live within 5 to 10 minutes:
+The **Release** workflow checks the themes, publishes to both stores and attaches the `.vsix` to a GitHub release. Because you uploaded 1.0.0 to the Marketplace by hand in step 2, the workflow skips the Marketplace this first time, still publishes to Open VSX and creates the GitHub release. From 1.0.1 on, it handles both stores itself. The Marketplace page is usually live within 5 to 10 minutes:
 https://marketplace.visualstudio.com/items?itemName=nujtech.halflight-theme
 
-**Publishing by hand instead:**
-
-```bash
-npm install -g @vscode/vsce ovsx
-vsce login nujtech            # paste VSCE_PAT
-vsce publish
-ovsx publish -p <OVSX_PAT>
-```
+**Publishing by hand instead:** upload the `.vsix` at https://marketplace.visualstudio.com/manage (**nujtech → … → Update**), and run `npx ovsx publish halflight-theme-1.0.0.vsix -p <OVSX_PAT>` for Open VSX.
 
 ## Later releases
 
