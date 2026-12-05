@@ -97,6 +97,92 @@ def colors(p):
     }
     for k, v in p['ansi'].items():
         c['terminal.ansi' + k] = v
+    c.update(newer_ui(p))
+    return c
+
+def newer_ui(p):
+    """Colours for VS Code UI added after 1.70: sticky scroll, chat, testing, notebooks, SCM graph and more."""
+    light = p['type'] == 'light'
+    hi = p['accent'] if light else p['fn']          # highlight ink that reads on both themes
+    onInk = p['accentInk']                          # text on a filled accent/status colour
+    br = [p['op'], p['fn'], p['ty'], p['prop'], p['kw'], p['num']]
+    c = {}
+    for i, col in enumerate(br, 1):
+        c[f'editorBracketPairGuide.background{i}'] = a(col, .25)
+        c[f'editorBracketPairGuide.activeBackground{i}'] = a(col, .65)
+    c.update({
+     # editor extras
+     'editorStickyScroll.background': p['bg'], 'editorStickyScroll.border': p['border'], 'editorStickyScroll.shadow': '#00000033', 'editorStickyScrollHover.background': p['hover'],
+     'editorGhostText.foreground': p['dim'], 'editorGhostText.background': '#00000000',
+     'editorLightBulb.foreground': p['warn'], 'editorLightBulbAutoFix.foreground': hi, 'editorLightBulbAi.foreground': p['ty'],
+     'editorHoverWidget.foreground': p['ink'], 'editorHoverWidget.highlightForeground': hi, 'editorHoverWidget.statusBarBackground': p['side'],
+     'editorUnicodeHighlight.border': p['warn'], 'editorUnicodeHighlight.background': a(p['warn'], .15),
+     'editorWatermark.foreground': p['gutter'], 'editorLink.activeForeground': hi, 'editor.linkedEditingBackground': a(p['accent'], .15),
+     'editorGroup.dropBackground': a(p['accent'], .15), 'editorMarkerNavigation.background': p['widget'],
+     'editorMarkerNavigationError.background': p['err'], 'editorMarkerNavigationWarning.background': p['warn'], 'editorMarkerNavigationInfo.background': p['info'],
+     'minimap.findMatchHighlight': a(p['warn'], .6), 'minimap.errorHighlight': a(p['err'], .7), 'minimap.warningHighlight': a(p['warn'], .7),
+     'minimapGutter.addedBackground': p['ok'], 'minimapGutter.modifiedBackground': p['warn'], 'minimapGutter.deletedBackground': p['err'],
+     'keybindingLabel.background': a(p['listsel'], .6), 'keybindingLabel.foreground': p['ink'], 'keybindingLabel.border': p['border'], 'keybindingLabel.bottomBorder': p['border'],
+     'toolbar.hoverBackground': a(p['ink'], .08), 'sash.hoverBorder': p['accent'], 'profileBadge.background': p['listsel'], 'profileBadge.foreground': p['ink'],
+     'banner.background': p['listsel'], 'banner.foreground': p['ink'], 'banner.iconForeground': p['info'],
+     'activityBarTop.foreground': p['ink'], 'activityBarTop.inactiveForeground': p['gutter'], 'activityBarTop.activeBorder': p['accent'],
+     'statusBarItem.errorBackground': p['err'], 'statusBarItem.errorForeground': onInk, 'statusBarItem.warningBackground': p['warn'], 'statusBarItem.warningForeground': onInk,
+     'statusBarItem.prominentBackground': a(p['ink'], .12), 'statusBarItem.prominentHoverBackground': a(p['ink'], .18),
+     'problemsErrorIcon.foreground': p['err'], 'problemsWarningIcon.foreground': p['warn'], 'problemsInfoIcon.foreground': p['info'],
+     # chat and inline chat
+     'chat.requestBackground': a(p['side'], .6), 'chat.requestBorder': p['border'], 'chat.avatarBackground': p['listsel'], 'chat.avatarForeground': p['ink'],
+     'chat.slashCommandBackground': a(p['accent'], .2), 'chat.slashCommandForeground': hi, 'chat.editedFileForeground': p['warn'],
+     'inlineChat.background': p['widget'], 'inlineChat.border': p['border'], 'inlineChat.foreground': p['ink'], 'inlineChat.shadow': '#00000033',
+     'inlineChatInput.background': p['input'], 'inlineChatInput.border': p['border'], 'inlineChatInput.focusBorder': a(p['accent'], .7), 'inlineChatInput.placeholderForeground': p['gutter'],
+     'inlineChatDiff.inserted': a(p['ok'], .15), 'inlineChatDiff.removed': a(p['err'], .15),
+     # diffs
+     'diffEditor.border': p['border'], 'diffEditor.diagonalFill': a(p['gutter'], .25),
+     'diffEditor.unchangedRegionBackground': p['side'], 'diffEditor.unchangedRegionForeground': p['dim'], 'diffEditor.unchangedCodeBackground': a(p['side'], .5),
+     'diffEditorGutter.insertedLineBackground': a(p['ok'], .2), 'diffEditorGutter.removedLineBackground': a(p['err'], .2),
+     'diffEditorOverview.insertedForeground': a(p['ok'], .7), 'diffEditorOverview.removedForeground': a(p['err'], .7),
+     'multiDiffEditor.background': p['bg'], 'multiDiffEditor.headerBackground': p['side'], 'multiDiffEditor.border': p['border'],
+     # source control
+     'gitDecoration.stageModifiedResourceForeground': p['warn'], 'gitDecoration.stageDeletedResourceForeground': p['err'],
+     'gitDecoration.renamedResourceForeground': p['prop'], 'gitDecoration.submoduleResourceForeground': p['info'],
+     'scmGraph.foreground1': p['fn'], 'scmGraph.foreground2': p['kw'], 'scmGraph.foreground3': p['ty'], 'scmGraph.foreground4': p['prop'], 'scmGraph.foreground5': p['num'],
+     'scmGraph.historyItemRefColor': hi, 'scmGraph.historyItemRemoteRefColor': p['ty'], 'scmGraph.historyItemBaseRefColor': p['kw'],
+     'scmGraph.historyItemHoverDefaultLabelForeground': p['ink'], 'scmGraph.historyItemHoverLabelForeground': onInk,
+     # terminal
+     'terminal.border': p['border'], 'terminal.inactiveSelectionBackground': a(p['sel'], .6),
+     'terminal.findMatchBackground': a(p['warn'], .45), 'terminal.findMatchHighlightBackground': a(p['warn'], .22),
+     'terminalCommandDecoration.defaultBackground': p['gutter'], 'terminalCommandDecoration.successBackground': p['ok'], 'terminalCommandDecoration.errorBackground': p['err'],
+     'terminalOverviewRuler.cursorForeground': p['accent'], 'terminalStickyScroll.background': p['panel'], 'terminalStickyScrollHover.background': p['hover'],
+     # testing and coverage
+     'testing.iconPassed': p['ok'], 'testing.iconFailed': p['err'], 'testing.iconErrored': p['err'], 'testing.iconQueued': p['warn'],
+     'testing.iconUnset': p['dim'], 'testing.iconSkipped': p['dim'], 'testing.runAction': p['ok'], 'testing.peekBorder': p['err'], 'testing.peekHeaderBackground': a(p['err'], .1),
+     'testing.message.error.decorationForeground': p['err'], 'testing.message.info.decorationForeground': p['info'],
+     'testing.coveredBackground': a(p['ok'], .15), 'testing.uncoveredBackground': a(p['err'], .15),
+     'testing.coveredGutterBackground': a(p['ok'], .5), 'testing.uncoveredGutterBackground': a(p['err'], .5),
+     # debugging
+     'editor.stackFrameHighlightBackground': a(p['warn'], .2), 'editor.focusedStackFrameHighlightBackground': a(p['ok'], .2),
+     'debugIcon.breakpointForeground': p['err'], 'debugIcon.breakpointDisabledForeground': p['gutter'], 'debugIcon.breakpointUnverifiedForeground': p['warn'],
+     'debugIcon.breakpointCurrentStackframeForeground': p['warn'], 'debugIcon.breakpointStackframeForeground': p['ok'],
+     'debugIcon.startForeground': p['ok'], 'debugIcon.pauseForeground': p['info'], 'debugIcon.stopForeground': p['err'], 'debugIcon.disconnectForeground': p['err'],
+     'debugIcon.restartForeground': p['ok'], 'debugIcon.stepOverForeground': p['info'], 'debugIcon.stepIntoForeground': p['info'], 'debugIcon.stepOutForeground': p['info'],
+     'debugIcon.continueForeground': p['info'], 'debugIcon.stepBackForeground': p['info'],
+     'debugTokenExpression.name': p['prop'], 'debugTokenExpression.value': p['ink'], 'debugTokenExpression.string': p['str'],
+     'debugTokenExpression.boolean': p['num'], 'debugTokenExpression.number': p['num'], 'debugTokenExpression.error': p['err'],
+     'debugView.stateLabelForeground': p['ink'], 'debugView.stateLabelBackground': a(p['listsel'], .8), 'debugView.valueChangedHighlight': p['warn'],
+     'debugConsole.infoForeground': p['info'], 'debugConsole.warningForeground': p['warn'], 'debugConsole.errorForeground': p['err'],
+     'debugConsole.sourceForeground': p['dim'], 'debugConsoleInputIcon.foreground': hi,
+     # notebooks
+     'notebook.cellBorderColor': p['border'], 'notebook.cellEditorBackground': p['side'], 'notebook.focusedEditorBorder': a(p['accent'], .6),
+     'notebook.focusedCellBorder': a(p['accent'], .6), 'notebook.selectedCellBackground': a(p['listsel'], .5), 'notebook.cellHoverBackground': a(p['hover'], .5),
+     'notebook.outputContainerBackgroundColor': p['side'], 'notebook.cellStatusBarItemHoverBackground': a(p['ink'], .08),
+     'notebookStatusSuccessIcon.foreground': p['ok'], 'notebookStatusErrorIcon.foreground': p['err'], 'notebookStatusRunningIcon.foreground': p['info'],
+     # outline / breadcrumb / suggest symbol icons
+     **{f'symbolIcon.{k}Foreground': p[v] for k, v in {
+        'array': 'prop', 'boolean': 'num', 'class': 'ty', 'color': 'kw', 'constant': 'num', 'constructor': 'fn', 'enumerator': 'ty',
+        'enumeratorMember': 'num', 'event': 'warn', 'field': 'prop', 'file': 'dim', 'folder': 'dim', 'function': 'fn', 'interface': 'ty',
+        'key': 'prop', 'keyword': 'kw', 'method': 'fn', 'module': 'ty', 'namespace': 'ty', 'null': 'num', 'number': 'num', 'object': 'ty',
+        'operator': 'op', 'package': 'ty', 'property': 'prop', 'reference': 'fn', 'snippet': 'dim', 'string': 'str', 'struct': 'ty',
+        'text': 'ink', 'typeParameter': 'ty', 'unit': 'num', 'variable': 'ink'}.items()},
+    })
     return c
 
 def tokens(p):
@@ -126,6 +212,14 @@ def tokens(p):
      t('Diff inserted', ['markup.inserted'], p['ok']),
      t('Diff deleted', ['markup.deleted'], p['err']),
      t('Diff changed', ['markup.changed'], p['warn']),
+     t('Template expressions', ['punctuation.definition.template-expression', 'punctuation.section.embedded', 'meta.embedded.line punctuation.section'], p['kw']),
+     t('Doc comment tags', ['storage.type.class.jsdoc', 'storage.type.class.doxygen', 'keyword.other.phpdoc', 'punctuation.definition.block.tag.jsdoc', 'comment.block.documentation storage.type'], p['cm'], 'bold italic'),
+     t('Doc comment types and names', ['comment.block.documentation entity.name.type', 'entity.name.type.instance.jsdoc', 'variable.other.jsdoc', 'comment.block.documentation variable'], p['cm'], 'italic'),
+     t('Rust lifetimes and labels', ['storage.modifier.lifetime', 'entity.name.type.lifetime', 'punctuation.definition.lifetime', 'entity.name.label', 'punctuation.definition.label'], p['prop'], 'italic'),
+     t('Characters', ['constant.character', 'string.quoted.single.char'], p['str']),
+     t('CSS important and units', ['keyword.other.important', 'keyword.other.unit.css'], p['kw']),
+     t('Diff headers', ['meta.diff.header', 'meta.diff.range', 'meta.diff.index', 'punctuation.definition.from-file.diff', 'punctuation.definition.to-file.diff'], p['info'], 'bold'),
+     t('Markdown strikethrough', ['markup.strikethrough'], p['dim'], 'strikethrough'),
      t('Invalid', ['invalid', 'invalid.illegal'], p['err'], 'underline'),
      t('Deprecated', ['invalid.deprecated'], p['warn'], 'strikethrough'),
     ]

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 (2026-12-05)
+
+- New hand-inked icon: a moon caught between night and day, with stippled light, cross-hatched shadow and a paper-print texture. The README logos and social preview use it too.
+- Colours for newer VS Code UI that used to fall back to defaults: sticky scroll, Copilot chat and inline chat, inline suggestions (ghost text), bracket pair guides, outline and suggestion symbol icons, Test Explorer and coverage, debug variables and toolbar, notebooks, the Source Control graph, multi-file diffs and collapsed diff regions, terminal find and command decorations, lightbulbs and status bar error/warning items.
+- More syntax: `${}` in template strings, JSDoc/Doxygen tags in doc comments, Rust lifetimes and labels, character literals, CSS `!important`, diff headers and Markdown strikethrough.
+- `tools/verify.py` now also checks UI icons, ghost text and status bar items for contrast.
+- README: animated Slate and Mist preview.
+- Release and CI workflows moved to current GitHub Actions on Node 22.
+
 ## 1.0.1 (2026-12-04)
 
 - Releases now publish to the VS Code Marketplace with Trusted Publishing. No changes to the themes.

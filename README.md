@@ -22,6 +22,8 @@
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
+<p align="center"><img src="images/slate-mist.gif" alt="Halflight Slate switching to Halflight Mist" width="640"></p>
+
 ---
 
 ## Two themes, one calm design
@@ -44,7 +46,7 @@ Most themes are either near-black or near-white. Halflight lives in the middle. 
 | **Colour-blind safe** | Tested in simulations of deuteranopia, protanopia and tritanopia. Every syntax pair stays clearly distinct (ΔE ≥ 10). |
 | **Checked on every change** | `tools/verify.py` runs in CI and fails the build if any of the rules above break. |
 
-It themes the whole workbench, plus semantic highlighting, terminal ANSI colours, git decorations, diff and merge views, bracket pairs, Markdown, HTML/JSX, CSS, JSON and YAML.
+It themes the whole workbench, including newer parts like sticky scroll, Copilot chat and inline chat, inline suggestions, the Test Explorer and coverage, notebooks, the Source Control graph and multi-file diffs. Syntax covers semantic highlighting, terminal ANSI colours, git decorations, diff and merge views, bracket pairs and guides, doc comments, template strings, Markdown, HTML/JSX, CSS, JSON, YAML and Rust.
 
 ## Install
 
