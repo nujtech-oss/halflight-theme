@@ -18,6 +18,6 @@ jobs:
       - name: Check comfort rules (contrast, colour-blind separation)
         run: python3 tools/verify.py
       - name: Package
-        run: npx @vscode/vsce@3 package
+        run: python3 tools/store_readme.py && npx @vscode/vsce@3 package --readme-path .store/README.md
       - uses: actions/upload-artifact@v4
         with: { name: vsix, path: "*.vsix" }

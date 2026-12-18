@@ -8,18 +8,16 @@
 <p align="center"><b>Calm midtone themes for VS Code that sit between dark and light.</b><br>Easy on the eyes for long sessions, readable for everyone.</p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=nujtech.halflight-theme"><img src="https://img.shields.io/visual-studio-marketplace/v/nujtech.halflight-theme?label=VS%20Marketplace&color=43474f" alt="VS Marketplace version"></a>
-  <a href="https://marketplace.visualstudio.com/items?itemName=nujtech.halflight-theme"><img src="https://img.shields.io/visual-studio-marketplace/i/nujtech.halflight-theme?color=43474f" alt="Installs"></a>
   <a href="https://open-vsx.org/extension/nujtech/halflight-theme"><img src="https://img.shields.io/open-vsx/v/nujtech/halflight-theme?label=Open%20VSX&color=43474f" alt="Open VSX version"></a>
   <a href="https://github.com/nujtech-oss/halflight-theme/stargazers"><img src="https://img.shields.io/github/stars/nujtech-oss/halflight-theme?style=flat&color=efbb9f" alt="GitHub stars"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-c5c8cc" alt="MIT license"></a>
+  <a href="https://github.com/nujtech-oss/halflight-theme/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-c5c8cc" alt="MIT license"></a>
 </p>
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=nujtech.halflight-theme"><b>Install for VS Code</b></a> ·
   <a href="https://open-vsx.org/extension/nujtech/halflight-theme"><b>Install for Cursor / VSCodium</b></a> ·
   <a href="#palette">Palette</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a>
+  <a href="https://github.com/nujtech-oss/halflight-theme/blob/main/CONTRIBUTING.md">Contribute</a>
 </p>
 
 <p align="center"><img src="images/slate-mist.gif" alt="Halflight Slate switching to Halflight Mist" width="640"></p>

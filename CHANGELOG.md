@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-12-18)
+
+- Marketplace and Open VSX pages: the Nujtech logo shows as an image, not as `<picture>` markup; the two retired VS Marketplace badges are gone; the License and Contribute links work. The packaged README is made by `tools/store_readme.py`; GitHub keeps the dark-mode logos.
+
 ## 1.1.0 (2026-12-05)
 
 - New hand-inked icon: a moon caught between night and day, with stippled light, cross-hatched shadow and a paper-print texture. The README logos and social preview use it too.

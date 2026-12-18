@@ -2,7 +2,7 @@
   "name": "halflight-theme",
   "displayName": "Nujtech Halflight",
   "description": "Calm midtone themes that sit between dark and light. WCAG AA on every token, colour-blind safe, no pure black or white. Free from Nujtech.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publisher": "nujtech",
   "author": {
     "name": "Nujtech"
@@ -61,7 +61,7 @@
   "scripts": {
     "build": "python3 tools/build_themes.py themes",
     "verify": "python3 tools/verify.py",
-    "package": "vsce package",
+    "package": "python3 tools/store_readme.py && vsce package --readme-path .store/README.md",
     "publish:vsce": "vsce publish",
     "publish:ovsx": "ovsx publish"
   }
