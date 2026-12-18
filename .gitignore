@@ -2,3 +2,6 @@
 node_modules/
 __pycache__/
 .DS_Store
+
+# Store copy of the README, made at package time (tools/store_readme.py).
+.store/

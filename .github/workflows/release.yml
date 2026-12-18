@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: python3 tools/verify.py
-      - run: npx @vscode/vsce@3 package
+      - run: python3 tools/store_readme.py && npx @vscode/vsce@3 package --readme-path .store/README.md
       - name: Publish to VS Code Marketplace (Trusted Publishing)
         run: npx @vscode/vsce@latest publish --oidc --skip-duplicate --packagePath *.vsix
       - name: Publish to Open VSX
