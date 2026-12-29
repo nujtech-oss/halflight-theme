@@ -1,8 +1,11 @@
 # Changelog
 
-## 1.1.2 (2026-12-29)
+## 1.1.3 (2026-12-29)
+
+(1.1.2 was tagged on the wrong commit and never reached the stores.)
 
 - The extension is now called Halflight in the stores, without "Nujtech" in front. The extension ID and theme names are the same, so nothing changes for people who have it.
+- The release stops if the tag and the version in `package.json` differ.
 
 ## 1.1.1 (2026-12-18)
 
