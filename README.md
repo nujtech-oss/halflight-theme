@@ -20,6 +20,8 @@
   <a href="https://github.com/nujtech-oss/halflight-theme/blob/main/CONTRIBUTING.md">Contribute</a>
 </p>
 
+<p align="center"><a href="https://www.youtube.com/shorts/ia1aKVLl6YY"><img src="https://raw.githubusercontent.com/nujtech-oss/halflight-theme/main/images/reel-cover.jpg" alt="Watch the Halflight reel, about 30 seconds" width="220"></a></p>
+
 <p align="center"><img src="images/slate-mist.gif" alt="Halflight Slate switching to Halflight Mist" width="640"></p>
 
 ---
