@@ -1,4 +1,4 @@
-"""Generates themes/*.json for Nujtech Halflight from the palettes below."""
+"""Generates themes/*.json for Halflight from the palettes below."""
 import json, os, sys
 OUT = sys.argv[1]
 

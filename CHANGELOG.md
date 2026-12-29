@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 (2026-12-29)
+
+- The extension is now called Halflight in the stores, without "Nujtech" in front. The extension ID and theme names are the same, so nothing changes for people who have it.
+
 ## 1.1.1 (2026-12-18)
 
 - Marketplace and Open VSX pages: the Nujtech logo shows as an image, not as `<picture>` markup; the two retired VS Marketplace badges are gone; the License and Contribute links work. The packaged README is made by `tools/store_readme.py`; GitHub keeps the dark-mode logos.

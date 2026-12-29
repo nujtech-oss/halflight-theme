@@ -1,4 +1,4 @@
-# Publishing Nujtech Halflight
+# Publishing Halflight
 
 Do these in order. Steps 1 to 3 are one-time setup and take about 30 minutes. After that, each release is just `git tag v1.0.1 && git push --tags`.
 
