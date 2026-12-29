@@ -14,6 +14,8 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
+      - name: Tag must match package.json version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - run: python3 tools/verify.py
       - run: python3 tools/store_readme.py && npx @vscode/vsce@3 package --readme-path .store/README.md
       - name: Publish to VS Code Marketplace (Trusted Publishing)
