@@ -56,20 +56,25 @@ Azure DevOps global Personal Access Tokens were retired on 1 December 2026, so H
 
 Later, you can verify the publisher with a DNS record for nujtech.com to get the blue check. The Marketplace only allows this once a publisher has had an extension listed for 6 months.
 
-## 3. Create the Open VSX namespace and token
+## 3. Create the Open VSX namespace and publish once by hand
 
 Open VSX is the store used by Cursor, VSCodium, Windsurf and Gitpod.
 
 1. Sign in at https://open-vsx.org with GitHub, then accept the Eclipse publisher agreement in your profile.
 2. Create an access token under **Settings → Access Tokens**.
 3. Create the namespace once: `npx ovsx create-namespace nujtech -p <OPEN_VSX_TOKEN>`
+4. Publish the first version by hand: `npx ovsx publish <file>.vsix -p <OPEN_VSX_TOKEN>`. Trusted publishing only works for an extension that already has a version.
 
-## 4. Add the Open VSX token to GitHub
+## 4. Turn on trusted publishing on Open VSX
 
-Go to **Settings → Secrets and variables → Actions → New repository secret** and add:
-- `OVSX_PAT`: the Open VSX token from step 3
+Go to **Settings → Trusted Publishers** on https://open-vsx.org, pick the **nujtech** namespace, choose GitHub, and fill in:
+- Extension: `halflight-theme`
+- Organization or User name: `nujtech-oss`
+- Repository name: `halflight-theme`
+- Workflow filename: `release.yml`
+- Environment name: leave it empty
 
-The Marketplace doesn't need a secret, because it uses Trusted Publishing (step 2).
+Then delete the access token from step 3. Neither store needs a secret in GitHub.
 
 ## 5. Final checks before the first release
 
@@ -84,10 +89,10 @@ git tag v1.0.0
 git push --tags
 ```
 
-The **Release** workflow checks the themes, publishes to both stores and attaches the `.vsix` to a GitHub release. Because you uploaded 1.0.0 to the Marketplace by hand in step 2, the workflow skips the Marketplace this first time, still publishes to Open VSX and creates the GitHub release. From 1.0.1 on, it handles both stores itself. The Marketplace page is usually live within 5 to 10 minutes:
+The **Release** workflow checks the themes, publishes to both stores and attaches the `.vsix` to a GitHub release. Because you uploaded 1.0.0 to both stores by hand in steps 2 and 3, the workflow skips them this first time and only creates the GitHub release. From 1.0.1 on, it handles both stores itself. The Marketplace page is usually live within 5 to 10 minutes:
 https://marketplace.visualstudio.com/items?itemName=nujtech.halflight-theme
 
-**Publishing by hand instead:** upload the `.vsix` at https://marketplace.visualstudio.com/manage (**nujtech → … → Update**), and run `npx ovsx publish halflight-theme-1.0.0.vsix -p <OVSX_PAT>` for Open VSX.
+**Publishing by hand instead:** upload the `.vsix` at https://marketplace.visualstudio.com/manage (**nujtech → … → Update**), and run `npx ovsx publish halflight-theme-1.0.0.vsix -p <OPEN_VSX_TOKEN>` for Open VSX.
 
 ## Later releases
 
