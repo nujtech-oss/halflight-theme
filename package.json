@@ -1,8 +1,8 @@
 {
   "name": "halflight-theme",
-  "displayName": "Nujtech Halflight",
+  "displayName": "Halflight",
   "description": "Calm midtone themes that sit between dark and light. WCAG AA on every token, colour-blind safe, no pure black or white. Free from Nujtech.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "publisher": "nujtech",
   "author": {
     "name": "Nujtech"

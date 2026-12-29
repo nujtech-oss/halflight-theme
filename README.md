@@ -48,7 +48,7 @@ It themes the whole workbench, including newer parts like sticky scroll, Copilot
 
 ## Install
 
-**VS Code:** open Extensions (`Ctrl+Shift+X` / `⌘⇧X`), search **Nujtech Halflight** and click **Install**. Then run **Preferences: Color Theme** and pick **Halflight Slate** or **Halflight Mist**.
+**VS Code:** open Extensions (`Ctrl+Shift+X` / `⌘⇧X`), search **Halflight** and click **Install**. Then run **Preferences: Color Theme** and pick **Halflight Slate** or **Halflight Mist**.
 
 **Cursor, VSCodium, Windsurf:** search the same name. These editors install from [Open VSX](https://open-vsx.org/extension/nujtech/halflight-theme).
 

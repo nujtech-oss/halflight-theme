@@ -1,6 +1,6 @@
 # Halflight: local setup for developers
 
-Use this guide to install and test **Nujtech Halflight** on your own machine before it's on the Marketplace. You don't need to build anything. The ready-made `halflight-theme-1.0.0.vsix` file is in this folder.
+Use this guide to install and test **Halflight** on your own machine before it's on the Marketplace. You don't need to build anything. The ready-made `halflight-theme-1.0.0.vsix` file is in this folder.
 
 What you need:
 - VS Code 1.70 or newer. Cursor, VSCodium and Windsurf work the same way.
@@ -136,7 +136,7 @@ Then run **Developer: Reload Window** from the Command Palette to see the change
 
 ## Uninstall
 
-- From the window: Extensions view → **Nujtech Halflight** → **Uninstall**.
+- From the window: Extensions view → **Halflight** → **Uninstall**.
 - From Terminal or PowerShell: `code --uninstall-extension nujtech.halflight-theme`
 
 ---
