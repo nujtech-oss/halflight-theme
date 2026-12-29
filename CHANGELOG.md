@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.4 (2026-12-30)
+
+- The README links to a short video about Halflight.
+
 ## 1.1.3 (2026-12-29)
 
 (1.1.2 was tagged on the wrong commit and never reached the stores.)
